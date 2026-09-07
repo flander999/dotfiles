@@ -2,6 +2,10 @@
 
 Hyprland + zsh 桌面环境配置，基于 GNU Stow + Arch Linux。
 
+## 前置条件
+
+完成基础archlinux安装，手动安装 *OR* 使用官方自动化脚本均可
+
 ## 目录结构
 
 ```
