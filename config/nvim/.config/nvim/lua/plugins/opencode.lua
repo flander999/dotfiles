@@ -1,0 +1,34 @@
+return {
+  {
+    "nickjvandyke/opencode.nvim",
+    version = "*",
+    config = function()
+      vim.o.autoread = true
+
+      vim.g.opencode_opts = {}
+
+      vim.keymap.set({ "n", "x" }, "<leader>oa", function()
+        require("opencode").ask("@this: ")
+      end, { desc = "Ask OpenCode" })
+      vim.keymap.set({ "n", "x" }, "<leader>os", function()
+        require("opencode").select()
+      end, { desc = "Select OpenCode prompt" })
+
+      vim.keymap.set({ "n", "x" }, "go", function()
+        return require("opencode").operator("@this ")
+      end, { desc = "Send range to OpenCode", expr = true })
+      vim.keymap.set("n", "goo", function()
+        return require("opencode").operator("@this ") .. "_"
+      end, { desc = "Send line to OpenCode", expr = true })
+
+      vim.keymap.set("n", "<S-C-u>", function()
+        require("opencode").command("session.half.page.up")
+      end, { desc = "Scroll OpenCode up" })
+      vim.keymap.set("n", "<S-C-d>", function()
+        require("opencode").command("session.half.page.down")
+      end, { desc = "Scroll OpenCode down" })
+
+      vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { buffer = true })
+    end,
+  },
+}

@@ -1,0 +1,2 @@
+archlinuxcn-keyring
+go-musicfox-git
