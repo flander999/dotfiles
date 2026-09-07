@@ -149,6 +149,18 @@ deploy_stow() {
 		d="${d%/}"
 		if [[ -d "$d" ]]; then
 			info "stow: $d"
+			# backup existing files that would conflict with stow
+			while IFS= read -r -d '' file; do
+				local rel="${file#$d/}"
+				local target="$HOME/$rel"
+				if [[ -f "$target" && ! -L "$target" ]]; then
+					local bak="${target}.bak"
+					local n=1
+					while [[ -f "$bak" ]]; do bak="${target}.bak${n}"; ((n++)); done
+					info "  backing up: $target → $bak"
+					mv "$target" "$bak"
+				fi
+			done < <(find "$d" -type f -print0)
 			stow -t "$HOME" "$d"
 		fi
 	done
