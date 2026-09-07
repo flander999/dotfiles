@@ -181,8 +181,27 @@ if command -v podman &>/dev/null; then
 	podman info &>/dev/null && info "podman rootless: OK" || info "podman: run 'podman system migrate' after reboot"
 fi
 
-# ── step 12: post-install ─────────────────────────────────────────
+# ── step 12: distrobox provisioning ─────────────────────────────────
 
+step "Setting up distrobox ubuntu-build..."
+
+if command -v distrobox &>/dev/null && command -v podman &>/dev/null; then
+	if ! distrobox list 2>/dev/null | grep -q ubuntu-build; then
+		info "Creating ubuntu-build container (ubuntu:22.04)..."
+		distrobox create --name ubuntu-build --image ubuntu:22.04 --yes
+		info "Installing build tools inside container..."
+		distrobox enter ubuntu-build -- sudo apt update -qq
+		distrobox enter ubuntu-build -- sudo apt install -y -qq \
+			build-essential cmake git curl pkg-config
+		info "ubuntu-build container ready."
+	else
+		info "ubuntu-build container already exists."
+	fi
+else
+	info "distrobox or podman not found; skipping container setup."
+fi
+
+# ── step 13: post-install ─────────────────────────────────────────
 step "Post-install tasks..."
 
 info "Refreshing font cache..."
@@ -209,5 +228,4 @@ cat <<EOF
     4. Restore SSH keys: ~/.ssh/
     5. Configure v2raya proxy
     6. Start Hyprland: \033[1mHyprland\033[0m
-    7. Create distrobox containers: \033[1mdistrobox-create --name ubuntu-build --image ubuntu:22.04\033[0m
 EOF
