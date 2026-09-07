@@ -7,6 +7,7 @@ bluez
 bluez-utils
 btop
 dhcpcd
+distrobox
 efibootmgr
 fastfetch
 fcitx5
@@ -16,6 +17,7 @@ fcitx5-gtk
 fcitx5-qt
 feh
 firefox
+fuse-overlayfs
 ghostty
 git
 glow
@@ -46,6 +48,7 @@ openssh
 os-prober
 pavucontrol
 pipewire-pulse
+podman
 proxychains-ng
 python-setuptools
 qemu-full

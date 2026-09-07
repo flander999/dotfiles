@@ -164,7 +164,24 @@ step "Enabling systemd user services..."
 systemctl --user enable --now pipewire-pulse.socket wireplumber.service 2>/dev/null || true
 systemctl --user enable --now pipewire.socket pipewire.service 2>/dev/null || true
 
-# ── step 11: post-install ─────────────────────────────────────────
+
+# ── step 11: rootless podman ────────────────────────────────────────
+
+step "Setting up rootless podman..."
+
+if ! grep -q "^$USER:" /etc/subuid 2>/dev/null; then
+	info "Configuring subuid/subgid for rootless containers..."
+	require_root
+	sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 "$USER"
+fi
+
+if command -v podman &>/dev/null; then
+	info "Verifying podman..."
+	podman system migrate 2>/dev/null || true
+	podman info &>/dev/null && info "podman rootless: OK" || info "podman: run 'podman system migrate' after reboot"
+fi
+
+# ── step 12: post-install ─────────────────────────────────────────
 
 step "Post-install tasks..."
 
@@ -192,5 +209,5 @@ cat <<EOF
     4. Restore SSH keys: ~/.ssh/
     5. Configure v2raya proxy
     6. Start Hyprland: \033[1mHyprland\033[0m
-
+    7. Create distrobox containers: \033[1mdistrobox-create --name ubuntu-build --image ubuntu:22.04\033[0m
 EOF

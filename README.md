@@ -16,6 +16,7 @@ dotfiles/
 │   ├── fcitx5/      → ~/.config/fcitx5/
 │   ├── nvim/        → ~/.config/nvim/
 │   ├── thunar/      → ~/.config/Thunar/
+│   ├── containers/  → ~/.config/containers/
 │   ├── go-musicfox/ → ~/.config/go-musicfox/
 │   ├── icons/       → ~/.local/share/icons/
 │   └── wallpaper/   → ~/.config/wallpaper/
