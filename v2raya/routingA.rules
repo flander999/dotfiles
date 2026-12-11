@@ -1,0 +1,25 @@
+# ============================================================
+# v2rayA RoutingA 分流规则
+# ------------------------------------------------------------
+# 效果：国外站点走代理，国内 / 内网 / 公司站点直连
+# 导入：v2rayA → RoutingA 编辑器 → Import 此文件
+#       或复制粘贴到 Text 标签页
+#
+# 导入后还需确认以下设置（否则规则不生效）：
+#   - Transparent Proxy/System Proxy（模式）= On: ... Rule Port（跟随规则端口）
+#   - Traffic Splitting Mode of Rule Port = RoutingA
+#   - Sniffing = HTTP + TLS + QUIC
+#
+# 注意：内网/公司站点直连规则必须放在 geolocation-!cn -> proxy 之前
+# ============================================================
+
+default: proxy
+domain(domain:mail.qq.com)->direct
+# domain(domain: 内网域名) -> direct   # 公司内网站点直连，手动加在此处（勿提交到公开仓库）
+
+domain(geosite:google-scholar)->proxy
+domain(geosite:category-scholar-!cn, geosite:category-scholar-cn)->direct
+domain(geosite:geolocation-!cn, geosite:google)->proxy
+domain(geosite:cn)->direct
+ip(geoip:hk,geoip:mo)->proxy
+ip(geoip:private, geoip:cn)->direct

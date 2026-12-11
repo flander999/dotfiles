@@ -32,6 +32,8 @@ dotfiles/
 │   ├── official.txt
 │   ├── archlinuxcn.txt
 │   └── aur.txt
+├── v2raya/          # v2rayA 配置（非 stow，手动导入）
+│   └── routingA.rules
 ├── install.sh       # 一键安装
 ├── Makefile         # stow 快捷命令
 └── README.md
@@ -53,7 +55,24 @@ cd ~/dotfiles
 | WeChat | 手动下载 AppImage 到 `~/Downloads/` |
 | SSH keys | 手动 rsync `~/.ssh/` |
 | go-musicfox cookie | 在 `config.toml` 中重新填入网易云 cookie |
-| v2raya 代理 | 需要配置服务器地址 |
+| v2raya 代理 | 导入服务器订阅 + 导入 RoutingA 规则，见下方「v2rayA 代理配置」 |
+
+## v2rayA 代理配置
+
+`install.sh` 已自动安装 v2raya 并启用 `v2raya.service`。但**服务器订阅（含凭据）不进 git**，新机器需手动完成以下几步：
+
+1. 打开 Web UI：http://127.0.0.1:2017 （首次需注册管理员账号）
+2. 导入服务器订阅地址（Proxies → Import）
+3. 设置关键项（Settings / Dashboard）：
+
+   | 设置 | 值 |
+   | --- | --- |
+   | Transparent Proxy/System Proxy（模式） | `On: ... Rule Port`（跟随规则端口） |
+   | Implementation（实现方式） | `tun` |
+   | Traffic Splitting Mode of Rule Port | `RoutingA` |
+   | Sniffing | `HTTP + TLS + QUIC` |
+
+4. 导入分流规则：RoutingA 编辑器 → Import → 选择 `v2raya/routingA.rules`（或打开文件复制粘贴到 Text 标签页）
 
 ## 日常使用
 

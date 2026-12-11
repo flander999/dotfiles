@@ -176,8 +176,19 @@ step "Enabling systemd user services..."
 systemctl --user enable --now pipewire-pulse.socket wireplumber.service 2>/dev/null || true
 systemctl --user enable --now pipewire.socket pipewire.service 2>/dev/null || true
 
+# ── step 11: v2raya service ──────────────────────────────────────
 
-# ── step 11: rootless podman ────────────────────────────────────────
+step "Enabling v2raya service..."
+if command -v v2raya &>/dev/null; then
+	sudo systemctl enable --now v2raya.service
+	info "v2raya enabled. Web UI: http://127.0.0.1:2017"
+	info "Manual step: import server subscription + RoutingA rules (see README)"
+else
+	info "v2raya not found; skipping."
+fi
+
+
+# ── step 12: rootless podman ────────────────────────────────────────
 
 step "Setting up rootless podman..."
 
@@ -193,7 +204,7 @@ if command -v podman &>/dev/null; then
 	podman info &>/dev/null && info "podman rootless: OK" || info "podman: run 'podman system migrate' after reboot"
 fi
 
-# ── step 12: distrobox provisioning ─────────────────────────────────
+# ── step 13: distrobox provisioning ─────────────────────────────────
 
 step "Setting up distrobox ubuntu-build..."
 
@@ -213,7 +224,7 @@ else
 	info "distrobox or podman not found; skipping container setup."
 fi
 
-# ── step 13: post-install ─────────────────────────────────────────
+# ── step 14: post-install ─────────────────────────────────────────
 step "Post-install tasks..."
 
 info "Refreshing font cache..."
@@ -238,6 +249,6 @@ cat <<EOF
        Run \033[1mhyprctl monitors\033[0m to list outputs
     3. Download WeChat AppImage to ~/Downloads/
     4. Restore SSH keys: ~/.ssh/
-    5. Configure v2raya proxy
+    5. Configure v2raya proxy: import server subscription + RoutingA rules (see README)
     6. Start Hyprland: \033[1mHyprland\033[0m
 EOF
