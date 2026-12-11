@@ -44,6 +44,7 @@ networkmanager
 npm
 obsidian
 opencode
+openfortivpn
 openssh
 os-prober
 pavucontrol

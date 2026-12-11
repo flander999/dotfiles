@@ -135,10 +135,7 @@ if [[ ! -d "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting" ]]; then
 	git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 fi
 
-# remove oh-my-zsh template .zshrc so stow can deploy ours
-[[ -f "$HOME/.zshrc" ]] && [[ ! -L "$HOME/.zshrc" ]] && rm -f "$HOME/.zshrc"
-
-# ── step 9: stow dotfiles ─────────────────────────────────────────
+# ── step 8: stow dotfiles ─────────────────────────────────────────
 
 step "Deploying dotfiles with stow..."
 
@@ -170,13 +167,13 @@ deploy_stow() {
 deploy_stow "$DOTFILES/config"
 deploy_stow "$DOTFILES/home"
 
-# ── step 10: systemd user services ────────────────────────────────
+# ── step 9: systemd user services ────────────────────────────────
 
 step "Enabling systemd user services..."
 systemctl --user enable --now pipewire-pulse.socket wireplumber.service 2>/dev/null || true
 systemctl --user enable --now pipewire.socket pipewire.service 2>/dev/null || true
 
-# ── step 11: v2raya service ──────────────────────────────────────
+# ── step 10: v2raya service ──────────────────────────────────────
 
 step "Enabling v2raya service..."
 if command -v v2raya &>/dev/null; then
@@ -188,7 +185,7 @@ else
 fi
 
 
-# ── step 12: rootless podman ────────────────────────────────────────
+# ── step 11: rootless podman ────────────────────────────────────────
 
 step "Setting up rootless podman..."
 
@@ -204,7 +201,7 @@ if command -v podman &>/dev/null; then
 	podman info &>/dev/null && info "podman rootless: OK" || info "podman: run 'podman system migrate' after reboot"
 fi
 
-# ── step 13: distrobox provisioning ─────────────────────────────────
+# ── step 12: distrobox provisioning ─────────────────────────────────
 
 step "Setting up distrobox ubuntu-build..."
 
@@ -224,7 +221,7 @@ else
 	info "distrobox or podman not found; skipping container setup."
 fi
 
-# ── step 14: post-install ─────────────────────────────────────────
+# ── step 13: post-install ─────────────────────────────────────────
 step "Post-install tasks..."
 
 info "Refreshing font cache..."
