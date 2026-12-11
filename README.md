@@ -33,7 +33,8 @@ dotfiles/
 │   ├── archlinuxcn.txt
 │   └── aur.txt
 ├── v2raya/          # v2rayA 配置（非 stow，手动导入）
-│   └── routingA.rules
+│   ├── routingA.rules
+│   └── configure.sh
 ├── install.sh       # 一键安装
 ├── Makefile         # stow 快捷命令
 └── README.md
@@ -41,11 +42,25 @@ dotfiles/
 
 ## 新机器安装
 
+> ⚠️ 顺序很重要：install.sh 里有 AUR 装包、`git clone` GitHub（yay / oh-my-zsh / zsh 插件）等**需要代理**的步骤。国内新机器请**先配好 v2rayA 透明代理，再跑 install.sh**，否则会卡在 GitHub/AUR 下载。
+
 ```bash
+# 0. 拉取仓库（GitHub 不通时可改用镜像或手动拷贝）
 git clone <repo-url> ~/dotfiles
 cd ~/dotfiles
+
+# 1. 装 v2rayA（官方仓库，走国内镜像，不需要代理）
+sudo pacman -S --needed v2raya v2ray jq
+sudo systemctl enable --now v2raya
+
+# 2. 无头配置 v2rayA（交互式：登录 + 导入订阅 + TUN 透明代理 + RoutingA 分流 + 启动）
+./v2raya/configure.sh
+
+# 3. 透明代理已就绪，执行完整安装（AUR/GitHub 由 TUN 接管）
 ./install.sh
 ```
+
+> 有桌面环境时，第 2 步也可以打开 http://127.0.0.1:2017 在网页里手动配置（见下方「v2rayA 代理配置」）。
 
 ## 迁移后手动调整
 
@@ -56,10 +71,21 @@ cd ~/dotfiles
 | SSH keys | 手动 rsync `~/.ssh/` |
 | go-musicfox cookie | 在 `config.toml` 中重新填入网易云 cookie |
 | v2raya 代理 | 导入服务器订阅 + 导入 RoutingA 规则，见下方「v2rayA 代理配置」 |
+| openfortivpn | 公司 VPN 已随 install.sh 安装，但需手动填 `/etc/openfortivpn/config`（host/username/password） |
 
 ## v2rayA 代理配置
 
-`install.sh` 已自动安装 v2raya 并启用 `v2raya.service`。但**服务器订阅（含凭据）不进 git**，新机器需手动完成以下几步：
+`install.sh` 会自动安装 v2raya 并启用 `v2raya.service`。但**服务器订阅（含凭据）不进 git**，有两种配置方式：
+
+### 方式一：无头脚本（推荐，无需浏览器）
+
+```bash
+./v2raya/configure.sh
+```
+
+交互式完成：登录/注册 → 导入订阅 → 配置 TUN 透明代理 + RoutingA 分流 + 嗅探 → 启动核心。
+
+### 方式二：Web UI 手动配置
 
 1. 打开 Web UI：http://127.0.0.1:2017 （首次需注册管理员账号）
 2. 导入服务器订阅地址（Proxies → Import）
