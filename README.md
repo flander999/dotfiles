@@ -40,6 +40,8 @@ dotfiles/
 └── README.md
 ```
 
+> ⚠️ **Hyprland 配置格式**：Hyprland 0.57+ 只读取 Lua 格式 `hyprland.lua`；同时保留旧版 `hyprland.conf` 作向前兼容（供尚不支持 Lua 的旧版 Hyprland）。两者内容等价，新增配置请同步更新，详见 `config/hypr/.config/hypr/README.md`。
+
 ## 新机器安装
 
 > ⚠️ 顺序很重要：install.sh 里有 AUR 装包、`git clone` GitHub（yay / oh-my-zsh / zsh 插件）等**需要代理**的步骤。国内新机器请**先配好 v2rayA 透明代理，再跑 install.sh**，否则会卡在 GitHub/AUR 下载。
@@ -66,7 +68,7 @@ sudo systemctl enable --now v2raya
 
 | 项目 | 说明 |
 |------|------|
-| 显示器配置 | `~/.config/hypr/hyprland.conf` — 运行 `hyprctl monitors` 获取输出名 |
+| 显示器配置 | `~/.config/hypr/hyprland.lua` — 运行 `hyprctl monitors` 获取输出名（默认自动匹配所有显示器） |
 | WeChat | 手动下载 AppImage 到 `~/Downloads/` |
 | SSH keys | 手动 rsync `~/.ssh/` |
 | go-musicfox cookie | 在 `config.toml` 中重新填入网易云 cookie |
@@ -107,3 +109,5 @@ make stow-all   # 部署所有配置 (stow)
 make restow     # 更新已部署的配置
 make delete     # 移除所有链接
 ```
+
+> ⚠️ 仓库里是**可移植模板**；本机可能有机器专属配置（如 hypr 的双屏/微信/anki）。`restow` 会用模板覆盖本机，先备份再跑。详见 `config/hypr/.config/hypr/README.md`。
