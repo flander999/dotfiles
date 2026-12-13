@@ -51,14 +51,28 @@ dotfiles/
 git clone <repo-url> ~/dotfiles
 cd ~/dotfiles
 
-# 1. 装 v2rayA（官方仓库，走国内镜像，不需要代理）
+# 1. 添加 archlinuxcn 仓库（v2raya 只在 archlinuxcn，官方 core/extra 没有）
+sudo tee -a /etc/pacman.conf >/dev/null <<'EOF'
+
+[archlinuxcn]
+SigLevel = Optional TrustedOnly
+Server = https://mirrors.tuna.tsinghua.edu.cn/archlinuxcn/$arch
+Server = https://mirrors.ustc.edu.cn/archlinuxcn/$arch
+Server = https://mirrors.aliyun.com/archlinuxcn/$arch
+EOF
+sudo pacman -Sy
+
+# 2. 导入 archlinuxcn 密钥环（首次会提示导入 PGP key，选 y）
+sudo pacman -S --needed archlinuxcn-keyring
+
+# 3. 装 v2rayA（archlinuxcn 仓库，走国内镜像，不需要代理）
 sudo pacman -S --needed v2raya v2ray jq
 sudo systemctl enable --now v2raya
 
-# 2. 无头配置 v2rayA（交互式：登录 + 导入订阅 + TUN 透明代理 + RoutingA 分流 + 启动）
+# 4. 无头配置 v2rayA（交互式：登录 + 导入订阅 + TUN 透明代理 + RoutingA 分流 + 启动）
 ./v2raya/configure.sh
 
-# 3. 透明代理已就绪，执行完整安装（AUR/GitHub 由 TUN 接管）
+# 5. 透明代理已就绪，执行完整安装（AUR/GitHub 由 TUN 接管）
 ./install.sh
 ```
 

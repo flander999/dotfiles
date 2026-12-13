@@ -25,19 +25,20 @@ info "v2rayA 已运行"
 
 # ── 登录 / 注册 ───────────────────────────────────────────────────
 step "账号登录"
-HAS_ACCOUNT=$(curl -s "$API/account" | jq -r '.data.hasAnyAccounts // false')
+# 探测是否首次使用：访问需鉴权的 /api/touch，无账号时返回 data.first=true
+IS_FIRST=$(curl -s --max-time 3 "$API/touch" | jq -r '.data.first // false')
 
 read -r -p "  用户名: " USERNAME
 read -r -s -p "  密码: " PASSWORD; echo
 [[ -n "$USERNAME" && -n "$PASSWORD" ]] || die "用户名/密码不能为空"
 
-if [[ "$HAS_ACCOUNT" == "true" ]]; then
-	info "已有账号，登录中..."
-	RESP=$(curl -s -X POST "$API/login" -H 'Content-Type: application/json' \
-		-d "$(jq -n --arg u "$USERNAME" --arg p "$PASSWORD" '{username:$u,password:$p}')")
-else
+if [[ "$IS_FIRST" == "true" ]]; then
 	info "首次使用，注册管理员账号..."
 	RESP=$(curl -s -X POST "$API/account" -H 'Content-Type: application/json' \
+		-d "$(jq -n --arg u "$USERNAME" --arg p "$PASSWORD" '{username:$u,password:$p}')")
+else
+	info "已有账号，登录中..."
+	RESP=$(curl -s -X POST "$API/login" -H 'Content-Type: application/json' \
 		-d "$(jq -n --arg u "$USERNAME" --arg p "$PASSWORD" '{username:$u,password:$p}')")
 fi
 
