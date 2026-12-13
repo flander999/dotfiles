@@ -158,7 +158,7 @@ deploy_stow() {
 					mv "$target" "$bak"
 				fi
 			done < <(find "$d" -type f -print0)
-			stow -t "$HOME" "$d"
+			stow --no-folding -t "$HOME" "$d"
 		fi
 	done
 	cd "$DOTFILES"
