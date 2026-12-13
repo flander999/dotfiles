@@ -120,6 +120,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("fcitx5 -d")
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
+    hl.exec_cmd("hypridle")
     -- MIGRATE: update monitor outputs and wallpaper path if needed
     hl.exec_cmd("swaybg -i ~/.config/wallpaper/wuwa_mengzhou.png -m fill")
 end)

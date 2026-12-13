@@ -25,6 +25,8 @@ grim
 grub
 htop
 hyprland
+hypridle
+hyprlock
 inotify-tools
 intel-media-driver
 intel-ucode

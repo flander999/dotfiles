@@ -61,7 +61,7 @@ Hyprland 自 0.51 起改用 Lua 配置，0.57 起**只读取** `hyprland.lua`。
 | `look & feel` | 边框、间距、圆角、模糊、阴影、键盘、触摸板 |
 | `animations` | 窗口动画效果 |
 | `window rules` | XWayland 拖拽修复（微信外接屏规则见 MIGRATE 注释） |
-| `autostart` | 自启动 (fcitx5、waybar、mako、swaybg) |
+| `autostart` | 自启动 (fcitx5、waybar、mako、hypridle、swaybg) |
 | `keybindings` | 快捷键绑定、鼠标绑定、媒体键 |
 
 ## 中英文输入
@@ -77,6 +77,22 @@ hyprctl reload    # 重载配置
 hyprctl clients   # 查看窗口信息 (class/title)
 hyprctl getoption input:kb_layout   # 查看当前键盘布局
 ```
+
+## 锁屏与息屏
+
+| 组件 | 作用 |
+|------|------|
+| `hyprlock` | 锁屏界面（PAM 认证、时钟、模糊截图背景），配置见 `hyprlock.conf` |
+| `hypridle` | 空闲检测与锁屏调度，配置见 `hypridle.conf` |
+
+行为：
+
+- 按 `ALT + L` 或 `loginctl lock-session` 立即锁屏
+- 空闲 **5 分钟**自动锁屏
+- 锁屏 **30 秒后**（空闲 5m30s）关闭屏幕（DPMS off），动键鼠亮屏但仍需解锁
+- 合盖/睡眠前自动锁屏；`hypridle` 由 `hyprland.lua` 的 autostart 启动
+
+解锁：输入当前用户密码后回车。锁屏时音量/媒体键仍可用（见媒体键绑定）。忘记密码可从 TTY（`Ctrl+Alt+F2`）登录后 `pkill hyprlock` 恢复。
 
 ## ETX (Exceed TurboX) 浮动菜单栏
 
