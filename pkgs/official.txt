@@ -26,6 +26,8 @@ grub
 htop
 hyprland
 inotify-tools
+intel-media-driver
+intel-ucode
 iperf3
 iwd
 jq
@@ -33,6 +35,7 @@ kitty
 lazygit
 less
 libnotify
+libva-mesa-driver
 linux
 linux-firmware
 linux-headers
@@ -65,6 +68,8 @@ ttf-sarasa-gothic
 tumbler
 unzip
 v2raya
+vulkan-intel
+vulkan-radeon
 waybar
 wev
 wget

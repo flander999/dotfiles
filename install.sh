@@ -173,6 +173,16 @@ step "Enabling systemd user services..."
 systemctl --user enable --now pipewire-pulse.socket wireplumber.service 2>/dev/null || true
 systemctl --user enable --now pipewire.socket pipewire.service 2>/dev/null || true
 
+# ── step 9.5: display manager (sddm) ─────────────────────────────
+
+step "Enabling display manager (sddm)..."
+if command -v sddm &>/dev/null; then
+    sudo systemctl enable sddm.service
+    info "sddm enabled (graphical login on boot)."
+else
+    info "sddm not found; skipping."
+fi
+
 # ── step 10: v2raya service ──────────────────────────────────────
 
 step "Enabling v2raya service..."
